@@ -1,3 +1,46 @@
+<!--
+SYNC IMPACT REPORT - Constitution Amendment v1.0.0 → v2.0.0
+================================================================================
+VERSION CHANGE: 1.0.0 → 2.0.0 (MAJOR)
+
+RATIONALE: Backward incompatible redefinition of phase boundaries and technology constraints.
+This amendment fundamentally restructures what technologies are permitted in each phase,
+moving authentication and web capabilities from Phase III to Phase II, and deferring AI
+capabilities from Phase II to later phases.
+
+MODIFIED PRINCIPLES:
+- "IV. Technology Stack Constraints" → "IV. Phase-Specific Technology Matrix"
+  - Complete restructuring from single stack to phase-gated technology allowances
+  - Phase I: Console-only, no database, no web, no authentication
+  - Phase II: Full-stack web with REST API, Neon PostgreSQL, Next.js, Better Auth
+  - Phase III+: AI, agents, advanced orchestration
+
+MODIFIED SECTIONS:
+- "Phase Scope Definition" → Completely rewritten to align with new technology gates
+  - Phase I: Console application only (no API, no database)
+  - Phase II: Full-stack web application (was "Intelligence" with AI features)
+  - Phase III: Collaboration + Intelligence (merged previous Phase II AI features)
+  - Phase IV: Scale (updated to reflect Neon already in Phase II)
+  - Phase V: Distribution (unchanged)
+
+ADDED SECTIONS:
+- None
+
+REMOVED SECTIONS:
+- None
+
+TEMPLATES REQUIRING UPDATES:
+- ✅ .specify/templates/spec-template.md - Reviewed, no constitution-specific constraints found
+- ✅ .specify/templates/plan-template.md - Constitution Check section references this file
+- ✅ .specify/templates/tasks-template.md - Reviewed, no constitution-specific constraints found
+
+FOLLOW-UP TODOS:
+- None - all placeholders filled
+
+AMENDMENT DATE: 2026-02-07
+================================================================================
+-->
+
 # Evolution of Todo Constitution
 
 This constitution serves as the supreme governing document for the Evolution of Todo project across all five phases of development.
@@ -35,35 +78,68 @@ Each phase is strictly scoped by its specification:
 - **Phase isolation**: Features from Phase N+1 must never leak into Phase N implementation
 - **Specification boundaries**: Each phase has its own `specs/[phase-name]/spec.md`
 - **Architecture evolution**: Architecture changes require updated specs and plans, not incremental code drift
-- **Future-proofing**: Today’s code must not preclude future phases, but must not implement future-phase features
+- **Future-proofing**: Today's code must not preclude future phases, but must not implement future-phase features
+- **Technology gates**: Technologies are phase-gated per Section IV; using Phase N+1 technologies in Phase N is a constitutional violation
 
-### IV. Technology Stack Constraints
+### IV. Phase-Specific Technology Matrix
 
-All implementation MUST use these technologies:
+Technologies are strictly gated by phase. Using technologies from future phases is a constitutional violation requiring amendment.
 
-- **Backend**: Python with FastAPI framework
-- **ORM/Data Access**: SQLModel for database interactions
-- **Database**: Neon DB (PostgreSQL-compatible)
-- **AI Framework**: OpenAI Agents SDK
-- **Integration Protocol**: MCP (Model Context Protocol)
-- **Frontend (Phase III+)**: Next.js
-- **Containerization (Phase IV+)**: Docker
-- **Orchestration (Phase IV+)**: Kubernetes
-- **Event-Driven Architecture (Phase V)**: Kafka
-- **Distributed Primitives (Phase V)**: Dapr
+#### Phase I: Foundation (Console Application)
+**Allowed Technologies:**
+- **Language**: Python 3.11+
+- **Architecture**: In-memory console application only
+- **Data Storage**: In-memory data structures (lists, dictionaries)
+- **Testing**: pytest for unit tests
+- **Prohibited**: No databases, no web frameworks, no APIs, no authentication, no frontend
 
-**Non-negotiable**: Technology choices outside this stack require constitutional amendment.
+#### Phase II: Full-Stack Web Application
+**Allowed Technologies:**
+- **Backend**: Python with REST API framework (FastAPI or equivalent)
+- **Database**: Neon Serverless PostgreSQL
+- **ORM/Data Layer**: SQLModel or equivalent Python ORM
+- **Frontend**: Next.js (React with TypeScript)
+- **Authentication**: Better Auth (signup/signin)
+- **Testing**: pytest (backend), Jest/Vitest (frontend)
+- **Architecture**: Full-stack web application with client-server separation
+- **Prohibited**: No AI frameworks, no agent frameworks, no advanced orchestration
+
+#### Phase III: Collaboration & Intelligence
+**Allowed Technologies (in addition to Phase II):**
+- **AI Framework**: OpenAI Agents SDK or equivalent
+- **Real-time**: WebSockets or Server-Sent Events
+- **Caching**: Redis or equivalent
+- **Natural Language Processing**: OpenAI API or equivalent
+- **Prohibited**: No container orchestration, no event streaming, no distributed primitives
+
+#### Phase IV: Scale & Production
+**Allowed Technologies (in addition to Phase III):**
+- **Containerization**: Docker
+- **Orchestration**: Kubernetes
+- **Load Balancing**: Cloud-native load balancers
+- **CDN**: CloudFlare or equivalent
+- **Monitoring**: Prometheus, Grafana, or cloud-native equivalents
+- **Prohibited**: No event-driven architecture, no distributed primitives
+
+#### Phase V: Distribution & Events
+**Allowed Technologies (in addition to Phase IV):**
+- **Event Streaming**: Kafka or equivalent
+- **Distributed Primitives**: Dapr or equivalent
+- **Service Mesh**: Istio or equivalent
+- **Multi-region**: Active-active deployment patterns
+
+**Technology Amendment Process**: Adding technologies not listed requires constitutional amendment via Section "Governance > Amendment Process".
 
 ### V. Quality Principles
 
 All code and architecture MUST adhere to:
 
 - **Clean Architecture**: Separation of concerns with clear dependency direction (business logic independent of frameworks, UI, DB)
-- **Stateless Services**: Services MUST be stateless where required for horizontal scaling
+- **Stateless Services**: Services MUST be stateless where required for horizontal scaling (Phase II+)
 - **Single Responsibility**: Each component has one clear purpose
-- **Cloud-Native Readiness**: Services designed for containerized deployment from day one
-- **Observable Systems**: Structured logging, metrics, and tracing built-in
-- **Security by Default**: Authentication, authorization, and data protection designed in, not bolted on
+- **Cloud-Native Readiness**: Services designed for containerized deployment from Phase II onward
+- **Observable Systems**: Structured logging, metrics, and tracing built-in (Phase III+)
+- **Security by Default**: Authentication, authorization, and data protection designed in, not bolted on (Phase II+)
 
 ---
 
@@ -97,35 +173,54 @@ All code MUST:
 
 ## Phase Scope Definition
 
-### Phase I: Foundation
-- Todo CRUD operations (create, read, update, delete)
-- Basic API with FastAPI
-- SQLite or local PostgreSQL for storage
-- Unit and integration tests
+### Phase I: Foundation (Console Application)
+**Scope**: Basic todo CRUD operations in a console-only application
+- Todo CRUD operations (create, read, update, delete, list)
+- In-memory data storage (no persistence)
+- Command-line interface only
+- Unit tests with pytest
+- **Prohibited**: No web server, no database, no API, no authentication, no frontend
 
-### Phase II: Intelligence
-- AI-powered todo categorization
-- Smart suggestions and prioritization
-- Natural language input processing
-- Integration with OpenAI Agents SDK
+### Phase II: Full-Stack Web Application
+**Scope**: Production-ready web application with authentication and persistence
+- Python REST API backend (FastAPI or equivalent)
+- Neon Serverless PostgreSQL database
+- SQLModel ORM for data access
+- Next.js frontend (React with TypeScript)
+- Better Auth authentication (signup/signin)
+- User accounts and todo ownership
+- Full CRUD operations via REST API
+- Integration and contract tests
+- **Prohibited**: No AI features, no agent frameworks, no advanced orchestration
 
-### Phase III: Collaboration
-- User accounts and authentication
-- Shared todo lists
-- Real-time updates
-- Next.js frontend introduction
+### Phase III: Collaboration & Intelligence
+**Scope**: AI-powered features and real-time collaboration
+- AI-powered todo categorization and prioritization
+- Smart suggestions using natural language processing
+- OpenAI Agents SDK integration
+- Shared todo lists between users
+- Real-time updates (WebSockets or SSE)
+- Collaborative editing features
+- **Prohibited**: No container orchestration, no event streaming
 
-### Phase IV: Scale
-- Neon DB production deployment
+### Phase IV: Scale & Production Infrastructure
+**Scope**: Production-grade deployment and scaling capabilities
 - Docker containerization
 - Kubernetes deployment configuration
 - Horizontal scaling capabilities
+- Production monitoring and observability
+- Load balancing and CDN integration
+- Performance optimization for scale
+- **Prohibited**: No event-driven architecture, no distributed primitives
 
-### Phase V: Distribution
+### Phase V: Distribution & Event-Driven Architecture
+**Scope**: Distributed systems and event-driven patterns
 - Event-driven architecture with Kafka
 - Dapr for distributed primitives
 - Multi-service architecture
-- Advanced observability and monitoring
+- Service mesh integration
+- Advanced observability and distributed tracing
+- Multi-region deployment patterns
 
 **Future-phase features are strictly prohibited in earlier phases.**
 
@@ -152,6 +247,7 @@ Constitutional amendments require:
 - All PRs/reviews MUST verify workflow compliance
 - Plan templates include "Constitution Check" gates
 - Complexity violations must be justified in `plan.md`
+- Technology usage must align with current phase constraints
 
 ### Supersession Clause
 
@@ -166,4 +262,4 @@ This constitution SUPERSEDES all other practices, guidelines, and conventions. W
 - Prompt History Records: `history/prompts/`
 - Architecture Decision Records: `history/adr/`
 
-**Version**: 1.0.0 | **Ratified**: 2025-12-29 | **Last Amended**: 2025-12-29
+**Version**: 2.0.0 | **Ratified**: 2025-12-29 | **Last Amended**: 2026-02-07

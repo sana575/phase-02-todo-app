@@ -1,0 +1,45 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+:root {
+  --foreground-rgb: 255, 255, 255;
+  --background-start-rgb: 0, 10, 20;
+  --background-end-rgb: 0, 0, 0;
+  --blue-shine: 0, 150, 255;
+  --blue-glow: 0, 200, 255;
+}
+
+body {
+  color: rgb(var(--foreground-rgb));
+  background: linear-gradient(
+      135deg,
+      rgb(0, 10, 30) 0%,
+      rgb(0, 0, 0) 100%
+    );
+  min-height: 100vh;
+}
+
+/* Shiny blue effects */
+.btn-primary {
+  background: linear-gradient(135deg, rgb(0, 150, 255), rgb(0, 100, 200));
+  box-shadow: 0 4px 15px rgba(0, 150, 255, 0.4);
+  transition: all 0.3s ease;
+}
+
+.btn-primary:hover {
+  background: linear-gradient(135deg, rgb(0, 180, 255), rgb(0, 120, 220));
+  box-shadow: 0 6px 20px rgba(0, 180, 255, 0.6);
+  transform: translateY(-2px);
+}
+
+.card-shine {
+  background: linear-gradient(135deg, rgba(0, 30, 60, 0.8), rgba(0, 10, 30, 0.9));
+  border: 1px solid rgba(0, 150, 255, 0.3);
+  box-shadow: 0 8px 32px rgba(0, 150, 255, 0.2);
+}
+
+.text-blue-shine {
+  color: rgb(0, 200, 255);
+  text-shadow: 0 0 10px rgba(0, 200, 255, 0.5);
+}
